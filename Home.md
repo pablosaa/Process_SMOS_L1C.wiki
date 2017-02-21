@@ -34,29 +34,30 @@ to create the Octave mex function `Process_SMOSxL1C.mex`
 ### USAGE 1:###
 
       > [TSF, SSI] = Process_SMOSxL1C;  
-then, a file browser will be open and select a DBL file to open.  
+then, a file browser will pop-up to select a SMOS L1C DBL file to open, once the DBL file is selected a dialog box will pop-up to introduce the latitude and longitude limits for a geographical region of interest. For the Octave version, the last step is done only by the command line of the Octave workspace (dialog-box not supported).  
 ### USAGE 2:  ###
 
       > [TSF, SSI] = Process_SMOSxL1C('fname.DBL',GEO_LIMS,outdir);  
 WHERE:  
 'fname.DBL': full path string of DBL file to work with,  
 GEOLIMS: a 4 element vector as [LAT1, LON1, LAT2, LON2],  
-with elements indicating the latitude and longitude of bottom left of box and latitude and longitude of upper rigth of box.  
-outdir: (optional) string with directory where filename.mat is stored.  
+with elements indicating the latitude and longitude of bottom-left of box and latitude and longitude of upper-right of a  box representing the geographical region of interest (default is [-90 -180 90 180]).  
+outdir: (optional) string with directory where the output variables will be saved as MAT-file. The file name of the MAT-file is the same as the DBL input file with the extension switched from .DBL to .mat  
 ### USAGE 3:  ###
 
       > [TSF, SSI] = Process_SMOSxL1C('fname.DBL',GEO_LIMS);  
-same as usage #2, but an output .mat file will not be generated.  
-OUTPUTS:  
+same as usage #2, but an output MAT-file will not be generated.  
+### OUTPUTS: ### 
+The MEX-function requires at least one output variable.   
 TSF: Structure with all variables for [Temp_Swath_Full] dataset.  
 SSI: Structure with all variables for [Snapshot_Information] dataset (this output variable is optional).  
-* Additionally, TSF includes the Brightness Temperatue in HV-pol after performing the Faraday rotation from the XY polarization plane.  
-* The TSF memeber variables TB_Fixed_IncAngle and Fixed_IncAngle, are reprecenting the Brightness Temperatures at homogeneously spaced fixed incident angles (normally from 0 to 65 deg with 1 deg step).  
+* The TSF structure includes all variables corresponding for the L1C dataset but extracted for the geographic region of interest selected GEOLIMS = [LAT1, LON1, LAT2, LON2]. Additionally TSF includes the Brightness Temperature in HV-polarization reference frame after performing the Geometric and Faraday rotation from the Antenna XY-polarization reference plane.  
+* The TSF member variables TB_Fixed_IncAngle and Fixed_IncAngle, are representing the Brightness Temperatures at averaged over fixed incident angles classes (normally from 0 to 60 deg classified in bins of 1 deg step).  
 
 ## EXAMPLES ##
 
       > TSF=Process_SMOSxL1C('/mission/smos/SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.DBL',[10 -5 60 20],'/data/output/');  
-The example above process the DataBlock file SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.DBL located at /mission/smos/ directory, extracting data from a geographically limited box with 10° latitude and -5° longitude left-bottom boundary and 60° latitude and 20° longitude rigth-upper boundary. Then the processed data is archived at the /data/ouput directory as a MAT-file, and delivered to workspace in the TSF structure variable with fields given as foolow:    
+The example above process the DataBlock file SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.DBL located at /mission/smos/ directory, extracting data from a geographically limited box with 10° latitude and -5° longitude left-bottom boundary and 60° latitude and 20° longitude right-upper boundary. Then the processed data is archived at the /data/ouput directory as a MAT-file, and delivered to workspace in the TSF structure variable with fields given as follow:    
 
       TSF = 
 
@@ -87,3 +88,8 @@ The example above process the DataBlock file SM_OPER_MIR_SCLF1C_20150702T042618_
           TB_Fixed_IncAngle: [1041x61x4 double]
              Fixed_IncAngle: [61x1 double]
 
+An output MAT-file will be created with the TSF and SSI structures, located at the directory '/data/output/' and with a file name as `SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.mat' 
+## Variable Description ##  
+`TSF` stands for Temperature Snapshot Full polarized. The `TSF` structure comprises of 26 elements, 2 are character type, 9 are matrices, and 15 are cell types.
+`TSF.File_Name` contains the source L1C DBL file.
+`TSF.GEOBoxLimits` is a 2x2 matrix with containing [LAT1 LON1; LAT2 LON2] of the left-bottom and right-upper limits of the extracted geographic region.
