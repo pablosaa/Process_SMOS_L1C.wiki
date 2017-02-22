@@ -47,7 +47,7 @@ outdir: (optional) string with directory where the output variables will be save
 
       > [TSF, SSI] = Process_SMOSxL1C('fname.DBL',GEO_LIMS);  
 same as usage #2, but an output MAT-file will not be generated.  
-### OUTPUTS: ### 
+### OUTPUTS: ###
 The MEX-function requires at least one output variable.   
 TSF: Structure with all variables for [Temp_Swath_Full] dataset.  
 SSI: Structure with all variables for [Snapshot_Information] dataset (this output variable is optional).  
@@ -96,7 +96,9 @@ An output MAT-file will be created with the TSF and SSI structures, located at t
 `TSF.GEOBoxLimits`: is a 2x2 matrix with containing [LAT1 LON1; LAT2 LON2] of the left-bottom and right-upper limits of the extracted geographic region.  
 `TSF.Start_End_Time`: composed by 2 character strings with the initial and final time for the snapshots contained within [LAT1 LON1; LAT2 LON2] geographic box.  
 `TSF.TB_Fixed_IncAngle`: 3-D matrix with the number of snapshots within the selected geographic region, number of incidence angles, and 4 (2) elements for polarization 4 vector Stokes (dual-pol).   
-`TSF.Fixed_IncAngle`: is a vector with the incidence angle classes where the brightness temperature has been rearranged. By default it ranges from 0 to 60° with 1° bin.   
-The `TSF` members which are cell variables represent the raw data loaded from the L1C data-block (DBL) file and the meaning of their content is described at the "SMOS DPGS Level 1 and Auxiliary Data Products Specification", section 4.2.5.1 and 4.2.5.2. `TSF` host the field members 36 to 46 and `SSI` structure members are the data described in fields 1 to 35 of the Data-block description in the before mentioned document.   
+`TSF.Fixed_IncAngle`: is a vector with the incidence angle classes where the brightness temperature has been rearranged. By default it ranges from 0° to 60° with 1° bin.   
+
+The `TSF` members which are cell variables represent the raw data loaded from the L1C data-block (DBL) file and the meaning of their content is described at the "SMOS DPGS Level 1 and Auxiliary Data Products Specification", section 4.2.5.1 and 4.2.5.2. The `TSF` structure members host the data described in fields 36 to 46, while the `SSI` structure members are the data described in fields 1 to 35 of the Data-block description in the before mentioned document. The `SSI` structure contains, however, all the information for the Half-orbit DBL data file, on the other hand the `TSF` structure only contains data extracted for the geographic region of interest.   
+
 Every cell class is composed by the number of snapshots found within [LAT1 LON1; LAT2 LON2] geographic box, and every class member as `TSF.BT_Data_Counter` elements which are different for every snapshot. For instance, `TSF.TBxy{1000}` is the brightness temperature at antenna polarization frame at the incidence angle given by `TSF.Incidence_angle{1000}` and with number of elements given in `TSF.BT_Data_Counter(1000)`.   
 
