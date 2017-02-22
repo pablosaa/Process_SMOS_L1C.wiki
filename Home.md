@@ -90,6 +90,13 @@ The example above process the DataBlock file SM_OPER_MIR_SCLF1C_20150702T042618_
 
 An output MAT-file will be created with the TSF and SSI structures, located at the directory '/data/output/' and with a file name as `SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.mat' 
 ## Variable Description ##  
-`TSF` stands for Temperature Snapshot Full polarized. The `TSF` structure comprises of 26 elements, 2 are character type, 9 are matrices, and 15 are cell types.
-`TSF.File_Name` contains the source L1C DBL file.
-`TSF.GEOBoxLimits` is a 2x2 matrix with containing [LAT1 LON1; LAT2 LON2] of the left-bottom and right-upper limits of the extracted geographic region.
+
+`TSF` : stands for Temperature Snapshot Full polarized. The `TSF` structure comprises of 26 elements, 2 are character type, 9 are matrices, and 15 are cell types.  
+`TSF.File_Name` : contains the source L1C DBL file.  
+`TSF.GEOBoxLimits`: is a 2x2 matrix with containing [LAT1 LON1; LAT2 LON2] of the left-bottom and right-upper limits of the extracted geographic region.  
+`TSF.Start_End_Time`: composed by 2 character strings with the initial and final time for the snapshots contained within [LAT1 LON1; LAT2 LON2] geographic box.  
+`TSF.TB_Fixed_IncAngle`: 3-D matrix with the number of snapshots within the selected geographic region, number of incidence angles, and 4 (2) elements for polarization 4 vector Stokes (dual-pol).   
+`TSF.Fixed_IncAngle`: is a vector with the incidence angle classes where the brightness temperature has been rearranged. By default it ranges from 0 to 60° with 1° bin.   
+The `TSF` members which are cell variables represent the raw data loaded from the L1C data-block (DBL) file and the meaning of their content is described at the "SMOS DPGS Level 1 and Auxiliary Data Products Specification", section 4.2.5.1 and 4.2.5.2. `TSF` host the field members 36 to 46 and `SSI` structure members are the data described in fields 1 to 35 of the Data-block description in the before mentioned document.   
+Every cell class is composed by the number of snapshots found within [LAT1 LON1; LAT2 LON2] geographic box, and every class member as `TSF.BT_Data_Counter` elements which are different for every snapshot. For instance, `TSF.TBxy{1000}` is the brightness temperature at antenna polarization frame at the incidence angle given by `TSF.Incidence_angle{1000}` and with number of elements given in `TSF.BT_Data_Counter(1000)`.   
+
