@@ -55,7 +55,13 @@ SSI: Structure with all variables for [Snapshot_Information] dataset (this outpu
 * The TSF member variables TB_Fixed_IncAngle and Fixed_IncAngle, are representing the Brightness Temperatures at averaged over fixed incident angles classes (normally from 0 to 60 deg classified in bins of 1 deg step).  
 
 ## EXAMPLES ##
+For the following examples, a SMOS science land full-polarization data file is used. The archive can be found at the ESA SMOS Dissimination website (you might needed to log-in first) or via FTP:
 
+<a href="https://smos-diss.eo.esa.int/oads/data/SMOS_Open/SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.zip" target="_blank">[Sample data file: SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.zip]</a>
+
+or for testing purposes I keep a copy of the same file in my [DropBox site](https://www.dropbox.com/s/tro6e6wia47pvah/SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.zip?dl=0).
+
+### Processing a given L1C data file ###
       > TSF=Process_SMOSxL1C('/mission/smos/SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.DBL',[10 -5 60 20],'/data/output/');  
 The example above process the DataBlock file SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.DBL located at /mission/smos/ directory, extracting data from a geographically limited box with 10° latitude and -5° longitude left-bottom boundary and 60° latitude and 20° longitude right-upper boundary. Then the processed data is archived at the /data/ouput directory as a MAT-file, and delivered to workspace in the TSF structure variable with fields given as follow:    
 
@@ -89,6 +95,9 @@ The example above process the DataBlock file SM_OPER_MIR_SCLF1C_20150702T042618_
              Fixed_IncAngle: [61x1 double]
 
 An output MAT-file will be created with the TSF and SSI structures, located at the directory '/data/output/' and with a file name as `SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.mat' 
+
+### Plotting the Brightness Temperatures ###
+
 ## Variable Description ##  
 
 `TSF` : stands for Temperature Snapshot Full polarized. The `TSF` structure comprises of 26 elements, 2 are character type, 9 are matrices, and 15 are cell types.  
