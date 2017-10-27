@@ -4,6 +4,10 @@ Welcome to the Process_SMOS_L1C wiki!
 The L1C data needs to be processed in order to obtain brightness temperatures with polarization at surface reference frame (horizontal and vertical polarization), and need to be filtered from radio frequency interference that might jeopardize the accuracy of the measurements.
  
 ## COMPILATION:  ##
+Compilation tested for the versions:
+* as a MATLAB function via MEX compiler, revision: 1.1.6.3 or higher,
+* as a GNU/Octave mex function via MKOCTFILE compiler version 3.6.2 or higher.
+
 The mex function source code is suitable to be compiled either for Matlab or Octave, accordingly the following instructions:
 
 For compilation the GNU Scientific Library is needed. In case of Octave the MATIO library is additionally needed.
@@ -30,8 +34,18 @@ to create the matlab mex function `Process_SMOSxL1C.mexa64` or
       > make octave
 to create the Octave mex function `Process_SMOSxL1C.mex`
 
+### Dependencies ###
+The program requires:
+* The GNU Scientific Library (GSL) version 2.2.1 for C and C++ language,
+* the GNU C GSL Basic Linear Algebra Subprograms (GSLCBLAS) version 3.6.0.,
+* MATIO library version 1.5.9 is required for Octave to support MAT-file archiving.
+
+### Observations ###
+Under Ubuntu 16.04 LTS, it has been reported that a symbolic link from `/usr/lib/x86_64-linux-gnu/libgsl.so` to `/usr/lib/libgsl.so.0` was needed before the .mexa64 file would work.
+
+The ``Process\_SMOSxL1C.cpp`` code has been successfully compiled with GNU C++ version 4.7, 4.7.1, 4.8.5 in a Linux 64bit system. The compiled mex-function has been tested in three different Matlab versions: v7.8.0.347 (R2009a), v7.11.0 (R2010b), R2015b, and v9.1.0.441655 (R2016b). Similarly the code has been compiled and tested for Octave version 3.6.2. and 4.0.3.
 ## HOW TO USE ##
-### USAGE 1:###
+### USAGE 1: ###
 
       > [TSF, SSI] = Process_SMOSxL1C;  
 then, a file browser will pop-up to select a SMOS L1C DBL file to open, once the DBL file is selected a dialog box will pop-up to introduce the latitude and longitude limits for a geographical region of interest. For the Octave version, the last step is done only by the command line of the Octave workspace (dialog-box not supported).  
