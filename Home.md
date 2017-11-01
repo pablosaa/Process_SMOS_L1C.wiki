@@ -49,9 +49,14 @@ The ``Process_SMOSxL1C.cpp`` code has been successfully compiled with GNU C++ ve
 
       > [TSF, SSI] = Process_SMOSxL1C;  
 then, a file browser will pop-up to select a SMOS L1C DBL file to open,
-![File Browser Open](/home/pablo/Pictures/FileBrowser.png)
 
- once the DBL file is selected a dialog box will pop-up to introduce the latitude and longitude limits for a geographical region of interest. For the Octave version, the last step is done only by the command line of the Octave workspace (dialog-box not supported).  
+<img src="https://github.com/pablosaa/Process_SMOS_L1C/blob/master/images/FileBrowser.png" width="70%"></img>
+
+once the DBL file is selected a dialog box will pop-up to introduce the latitude and longitude limits for a geographical region of interest:
+
+[[https://github.com/pablosaa/Process_SMOS_L1C/blob/master/images/Lat_Lon_boxinput.png|alt="GEO limits Box"|width=600px]]
+
+For the Octave version < 4, the last step is done only by the command line in the Octave workspace (dialog-box not supported).  
 ### USAGE 2:  ###
 
       > [TSF, SSI] = Process_SMOSxL1C('fname.DBL',GEO_LIMS,outdir);  
