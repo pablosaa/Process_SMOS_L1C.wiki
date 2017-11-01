@@ -43,12 +43,15 @@ The program requires:
 ### Observations ###
 Under Ubuntu 16.04 LTS, it has been reported that a symbolic link from `/usr/lib/x86_64-linux-gnu/libgsl.so` to `/usr/lib/libgsl.so.0` was needed before the .mexa64 file would work.
 
-The ``Process\_SMOSxL1C.cpp`` code has been successfully compiled with GNU C++ version 4.7, 4.7.1, 4.8.5 in a Linux 64bit system. The compiled mex-function has been tested in three different Matlab versions: v7.8.0.347 (R2009a), v7.11.0 (R2010b), R2015b, and v9.1.0.441655 (R2016b). Similarly the code has been compiled and tested for Octave version 3.6.2. and 4.0.3.
+The ``Process_SMOSxL1C.cpp`` code has been successfully compiled with GNU C++ version 4.7, 4.7.1, 4.8.5 in a Linux 64bit system. The compiled mex-function has been tested in three different Matlab versions: v7.8.0.347 (R2009a), v7.11.0 (R2010b), R2015b, and v9.1.0.441655 (R2016b). Similarly the code has been compiled and tested for Octave version 3.6.2. and 4.0.3.
 ## HOW TO USE ##
 ### USAGE 1: ###
 
       > [TSF, SSI] = Process_SMOSxL1C;  
-then, a file browser will pop-up to select a SMOS L1C DBL file to open, once the DBL file is selected a dialog box will pop-up to introduce the latitude and longitude limits for a geographical region of interest. For the Octave version, the last step is done only by the command line of the Octave workspace (dialog-box not supported).  
+then, a file browser will pop-up to select a SMOS L1C DBL file to open,
+![File Browser Open](/home/pablo/Pictures/FileBrowser.png)
+
+ once the DBL file is selected a dialog box will pop-up to introduce the latitude and longitude limits for a geographical region of interest. For the Octave version, the last step is done only by the command line of the Octave workspace (dialog-box not supported).  
 ### USAGE 2:  ###
 
       > [TSF, SSI] = Process_SMOSxL1C('fname.DBL',GEO_LIMS,outdir);  
