@@ -84,8 +84,8 @@ For the following examples, a SMOS science land full-polarization data file is u
 or for testing purposes I keep a copy of the same file in my [DropBox site](https://www.dropbox.com/s/tro6e6wia47pvah/SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.zip?dl=0).
 
 ### Processing a given L1C data file ###
-      > TSF=Process_SMOSxL1C('/mission/smos/SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.DBL',[10 -5 60 20],'/data/output/');  
-The example above process the DataBlock file SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.DBL located at /mission/smos/ directory, extracting data from a geographically limited box with 10° latitude and -5° longitude left-bottom boundary and 60° latitude and 20° longitude right-upper boundary. Then the processed data is archived at the /data/ouput directory as a MAT-file, and delivered to workspace in the TSF structure variable with fields given as follow:    
+      > TSF=Process_SMOSxL1C('/mission/smos/SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.DBL',[47.5 7.5 50 10],'/data/output/');  
+The example above process the DataBlock file SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.DBL located at /mission/smos/ directory, extracting data from a geographically limited box with 47.5° latitude and 7.5° longitude left-bottom boundary and 50° latitude and 10° longitude right-upper boundary. Then the processed data is archived at the /data/ouput directory as a MAT-file. The delivered variable is the TSF structure with fields given as follow:    
 
       TSF = 
 
@@ -118,7 +118,11 @@ The example above process the DataBlock file SM_OPER_MIR_SCLF1C_20150702T042618_
 
 An output MAT-file will be created with the TSF and SSI structures, located at the directory '/data/output/' and with a file name as `SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.mat' 
 
+[ Example MAT-file output in DropBox: SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.mat](https://www.dropbox.com/s/kfrhw7ixs9wjbn9/SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.mat?dl=0)
+
 ### Plotting the Brightness Temperatures ###
+
+The Matlab script ``example_3IncAngles.m`` is an example to plot the brightness temperatures in the field ``TSF.TB_Fixed_IncAngle`` for three different incidence angles, e.g. 35, 40 and 45°, in the field ``TSF.Fixed_IncAngle([36,41,46])``. This plot is the Figure 2 in the JORS paper which is currently under revision.
 
 ## Variable Description ##  
 
