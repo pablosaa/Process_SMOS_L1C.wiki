@@ -127,7 +127,7 @@ A simple plotting of brightness temperatures from the field ``TSF.TB_Fixed_IncAn
 
 this single line will show TBs at 40° (2nd dim = 41) and H-pol (3rd dim = 1) as seen at the following figure:
 
-[[https://github.com/pablosaa/Process_SMOS_L1C/blob/master/images/example_3IncAngles.png|alt="Figure 2 paper"|width=600px]]
+[[https://github.com/pablosaa/Process_SMOS_L1C/blob/master/images/example_3IncAngles.png|alt="Figure 2 paper"|width=700px]]
 
 The Matlab script ``example_3IncAngles.m`` is an example to reproduce the Figure 2 in the JORS paper (figure above), which is currently under revision, i.e. brightness temperatures for three different incidence angles: 35, 40 and 45° taken from the field ``TSF.Fixed_IncAngle([36,41,46])``.
 
