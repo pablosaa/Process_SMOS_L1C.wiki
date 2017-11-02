@@ -121,8 +121,15 @@ An output MAT-file will be created with the TSF and SSI structures, located at t
 [ Example MAT-file output in DropBox: SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.mat](https://www.dropbox.com/s/kfrhw7ixs9wjbn9/SM_OPER_MIR_SCLF1C_20150702T042618_20150702T051937_620_001_1.mat?dl=0)
 
 ### Plotting the Brightness Temperatures ###
+A simple plotting of brightness temperatures from the field ``TSF.TB_Fixed_IncAngle`` within a region for a specific incidence angle can be done by:
 
-The Matlab script ``example_3IncAngles.m`` is an example to plot the brightness temperatures in the field ``TSF.TB_Fixed_IncAngle`` for three different incidence angles, e.g. 35, 40 and 45°, in the field ``TSF.Fixed_IncAngle([36,41,46])``. This plot is the Figure 2 in the JORS paper which is currently under revision.
+      >> scatter(TSF.GridPoint_Longitude,TSF.GridPoint_Latitude,250,TSF.TB_Fixed_IncAngle(:,41,1),'o','filled');
+
+this single line will show TBs at 40° (2nd dim = 41) and H-pol (3rd dim = 1) as seen at the following figure:
+
+[[https://github.com/pablosaa/Process_SMOS_L1C/blob/master/images/example_3IncAngles.png|alt="Figure 2 paper"|width=600px]]
+
+The Matlab script ``example_3IncAngles.m`` is an example to reproduce the Figure 2 in the JORS paper (figure above), which is currently under revision, i.e. brightness temperatures for three different incidence angles: 35, 40 and 45° taken from the field ``TSF.Fixed_IncAngle([36,41,46])``.
 
 ## Variable Description ##  
 
