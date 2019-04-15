@@ -40,9 +40,27 @@ The program requires:
 * the GNU C GSL Basic Linear Algebra Subprograms (GSLCBLAS) version 3.6.0.,
 * MATIO library version 1.5.9 is required for Octave to support MAT-file archiving.
 
-### Observations ###
+## Observations For UBUNTU ###
 Under Ubuntu 16.04 LTS, it has been reported that a symbolic link from `/usr/lib/x86_64-linux-gnu/libgsl.so` to `/usr/lib/libgsl.so.0` was needed before the .mexa64 file would work.
 
+If Matlab doen't run ``>> [TSF, SSI] = Process_SMOSxL1C;`` and shows the following error:
+
+   ``Invalid MEX-file``
+   ``'/home/user/Process_SMOS_L1C/Process_SMOSxL1C.mexa64':``
+   ``libgsl.so.0: cannot open shared object file: No such file or directory.``
+
+then follow these instruction to fix libgsl.so.0 dependency:
+1. From linux command line install GSL library with the command:
+   > sudo apt-get install libgsl-dev
+
+2. From linux command line, create symbolic link with the command:
+   > sudo ln -s /usr/lib/x86_64-linux-gnu/libgsl.so /usr/lib/libgsl.so.0
+
+3. From Matlab run again the Processor as:
+   > [TSF, SSI] = Process_SMOSxL1C;
+then the file selector will pop-up to chose a SMOS DBL file. 
+
+### Note ###
 The ``Process_SMOSxL1C.cpp`` code has been successfully compiled with GNU C++ version 4.7, 4.7.1, 4.8.5 in a Linux 64bit system. The compiled mex-function has been tested in three different Matlab versions: v7.8.0.347 (R2009a), v7.11.0 (R2010b), R2015b, and v9.1.0.441655 (R2016b). Similarly the code has been compiled and tested for Octave version 3.6.2. and 4.0.3.
 ## HOW TO USE ##
 ### USAGE 1: ###
