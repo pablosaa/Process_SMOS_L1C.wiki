@@ -58,7 +58,8 @@ then follow these instruction to fix libgsl.so.0 dependency:
 
 3. From Matlab run again the Processor as:
    > [TSF, SSI] = Process_SMOSxL1C;
-then the file selector will pop-up to chose a SMOS DBL file. 
+
+then the file selector will pop-up to let you chose a SMOS DBL file. 
 
 ### Note ###
 The ``Process_SMOSxL1C.cpp`` code has been successfully compiled with GNU C++ version 4.7, 4.7.1, 4.8.5 in a Linux 64bit system. The compiled mex-function has been tested in three different Matlab versions: v7.8.0.347 (R2009a), v7.11.0 (R2010b), R2015b, and v9.1.0.441655 (R2016b). Similarly the code has been compiled and tested for Octave version 3.6.2. and 4.0.3.
